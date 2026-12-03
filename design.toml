@@ -1,0 +1,12 @@
+seed = 202631092
+accounts = 64000
+signup_start = "2025-01-01"
+signup_days = 56
+as_of = "2025-05-01T00:00:00"
+activation_floor = 0.015
+support_margin = 0.009
+cancellation_margin = 0.008
+srm_alpha = 0.001
+nominal_alpha = 0.05
+planning_activation_rate = 0.30
+planning_power = 0.80
