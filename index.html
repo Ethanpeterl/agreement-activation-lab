@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a simulated agreement onboarding experiment and how its activation and guardrail evidence informs a pilot decision.">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Agreement Activation Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the analysis</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="identity" href="#main">Agreement Activation Lab</a>
+      <nav aria-label="Page sections">
+        <a href="#estimate">Evidence</a>
+        <a href="#decision">Decision rules</a>
+        <a href="#funnel">Journey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Simulated randomized experiment</p>
+        <h1 id="title">The first<br class="desktop-break"> agreement</h1>
+        <p class="lede">Can guided setup help new workspaces complete their first agreement while keeping support contacts and cancellations within acceptable limits?</p>
+        <ul class="study-facts" aria-label="Experiment design">
+          <li><strong id="account-count">—</strong><span>randomized workspaces</span></li>
+          <li><strong>14 days</strong><span>activation window</span></li>
+          <li><strong>4 groups</strong><span>including control</span></li>
+        </ul>
+      </div>
+
+      <aside class="verdict" aria-labelledby="decision-head">
+        <p class="verdict-label" id="decision-head">Checklist pilot decision</p>
+        <div class="verdict-main">
+          <p class="verdict-title" id="verdict">Loading evidence</p>
+          <p class="verdict-reason" id="verdict-reason">Reading the generated experiment results.</p>
+        </div>
+        <div class="verdict-evidence"><span>Est. activation change</span> <strong id="primary-effect">—</strong></div>
+      </aside>
+    </section>
+
+    <p class="error" id="load-error" role="alert" hidden></p>
+    <div id="analysis" hidden>
+      <section class="section" id="estimate" aria-labelledby="estimate-title">
+        <header class="section-head">
+          <div>
+            <h2 id="estimate-title">Treatment effects</h2>
+            <p>Each dot shows an estimated change from the randomized control. Lines show 95% confidence intervals.</p>
+          </div>
+          <fieldset class="segments">
+            <legend class="visually-hidden">Outcome to compare</legend>
+            <input type="radio" name="metric" id="metric-activation" value="activated" checked><label for="metric-activation">Activation</label>
+            <input type="radio" name="metric" id="metric-support" value="support"><label for="metric-support">Support</label>
+            <input type="radio" name="metric" id="metric-canceled" value="canceled"><label for="metric-canceled">Cancellation</label>
+          </fieldset>
+        </header>
+        <div class="panel effects-panel">
+          <p class="chart-instructions" id="metric-description" aria-live="polite"></p>
+          <div id="effect-chart" class="effect-chart"></div>
+          <p class="panel-note" id="effect-note"></p>
+        </div>
+      </section>
+
+      <section class="section" id="decision" aria-labelledby="decision-title">
+        <header class="section-head">
+          <div>
+            <h2 id="decision-title">What would change the decision?</h2>
+            <p>Change the harm margins to see how tolerant the checklist decision would need to be.</p>
+          </div>
+          <button class="reset" id="reset-policy" type="button">Reset margins</button>
+        </header>
+        <div class="decision-grid">
+          <div class="panel gates-panel">
+            <p class="gates-intro">The stated pilot policy requires all four conditions to pass.</p>
+            <ul class="gates" id="gates"></ul>
+          </div>
+          <form class="panel inputs-panel" id="policy-form">
+            <h3>Illustrative policy</h3>
+            <p>The controls apply a hypothetical policy. The decision at the top uses the predeclared margins.</p>
+            <div class="slider-block">
+              <div><label for="support-margin">Maximum support increase</label><output id="support-value" for="support-margin"></output></div>
+              <input type="range" id="support-margin" min="0" max="4" step=".05">
+            </div>
+            <div class="slider-block">
+              <div><label for="cancellation-margin">Maximum cancellation increase</label><output id="cancellation-value" for="cancellation-margin"></output></div>
+              <input type="range" id="cancellation-margin" min="0" max="4" step=".05">
+            </div>
+            <div class="policy-result" aria-live="polite">
+              <span id="policy-label">Default policy</span><strong id="policy-status"></strong>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="funnel" aria-labelledby="funnel-title">
+        <header class="section-head">
+          <div>
+            <h2 id="funnel-title">From draft to completion</h2>
+            <p>Stage rates follow workspaces from assignment and use the same mix of team sizes and plan types for every group.</p>
+          </div>
+        </header>
+        <div class="panel funnel-panel">
+          <div id="funnel-table"></div>
+          <p class="panel-note">Each group’s counts show how many workspaces were assigned. Its stage rates combine the within-stratum rates using the pooled cohort weights.</p>
+        </div>
+      </section>
+
+      <section class="section study" aria-labelledby="read-title">
+        <h2 id="read-title">How to read this study</h2>
+        <div>
+          <h3>Assignment before exposure</h3>
+          <p>Workspace-level randomization keeps colleagues in the same treatment. The analysis includes eligible workspaces whether they used the guidance or ignored it.</p>
+        </div>
+        <div>
+          <h3>Uncertainty governs the pilot</h3>
+          <p>A positive activation estimate is only one gate. The upper harm bounds must be below the selected margins before the checklist can advance.</p>
+        </div>
+        <div>
+          <h3>Evidence from a simulation</h3>
+          <p>The accounts and outcomes are generated. A real pilot would still need instrumented data, a fixed study plan, and validation of paid conversion and repeat use.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner"><span>Agreement Activation Lab</span><span>All experiment data are synthetic.</span></div>
+  </footer>
+</body>
+</html>
