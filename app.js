@@ -261,6 +261,8 @@ async function load() {
       "Run the experiment pipeline to generate demo/results.json, then reload.";
     report.hidden = false;
     console.error(error);
+  } finally {
+    get("footer").hidden = false;
   }
 }
 
