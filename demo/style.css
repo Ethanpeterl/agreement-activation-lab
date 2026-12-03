@@ -49,9 +49,9 @@ h1 { font-size: clamp(2.85rem, 6.3vw, 5.65rem); }
 .verdict { min-height: 265px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px clamp(20px, 3vw, 35px); border-top: 4px solid #e0a378; background: var(--deep); color: var(--white); border-radius: 3px; }
 .verdict-label { color: #d7e1e7; margin: 0 0 15px; font-size: .85rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; }
 .verdict-title { color: var(--amber); font: 400 clamp(2.15rem, 4.2vw, 3.4rem)/1.03 var(--serif); letter-spacing: -.04em; margin: 5px 0 10px; }
-.verdict-reason { color: #edf0f1; max-width: 37ch; margin: 0 0 22px; font-size: .98rem; }
+.verdict-reason { color: #edf0f1; max-width: 37ch; margin: 0 0 22px; font-size: .98rem; min-block-size: 3lh; }
 .verdict-evidence { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .85rem; color: #d7e1e7; border-top: 1px solid #637888; padding-top: 13px; }
-.verdict-evidence strong { color: var(--white); font-size: 1.13rem; }
+.verdict-evidence strong { color: var(--white); font-size: 1.13rem; min-inline-size: 9ch; text-align: end; }
 .section { margin-top: clamp(40px, 6vw, 74px); scroll-margin-top: 18px; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 25px; margin: 0 0 20px; }
 h2 { font-size: clamp(2rem, 4.1vw, 3.35rem); }
@@ -163,4 +163,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); margin: 8px 0 0; c
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
+}
+@media (max-width: 350px) {
+  .verdict-reason { min-block-size: 4lh; }
 }
