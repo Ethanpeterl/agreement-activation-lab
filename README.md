@@ -4,6 +4,8 @@
 
 This independent, AI-assisted portfolio study uses **64,000 synthetic workspaces**. It has no affiliation with Docusign and uses no employer, user, revenue, or production data.
 
+[Open the live interactive demo](https://ethanlefkowitz.com/agreement-activation-lab/)
+
 ![Decision console showing the randomized treatment effects and Hold decision](evidence/demo-desktop.png)
 
 ## Decision and evidence
