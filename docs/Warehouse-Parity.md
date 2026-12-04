@@ -15,9 +15,13 @@ python -m lab.dbt_parity
 
 The verifier stages a temporary dbt project and generated CSVs under `.local/` by default. It returns a short JSON summary. Use `--work /path/to/scratch` to change the working directory.
 
-## Run against a Snowflake sandbox
+## Verified in Snowflake
 
-The mart compiled offline with the Snowflake adapter. No Snowflake account was available for a cloud execution.
+On December 3, 2026, the Snowflake trial warehouse ran the dbt-compiled mart through Snowsight. The sandbox had 64,000 synthetic assignments and 161,664 event receipts. All 16 arm-by-stratum groups matched DuckDB on account counts and SHA-256 fingerprints of the ordered account rows, including assignment and all six outcome flags.
+
+The cloud verification ran SQL compiled by dbt 2.0.14. The trial lacked a configured SAML identity provider, so the dbt CLI could compile the Snowflake target but could not authenticate with browser SSO. The signed-in worksheet loaded the synthetic sources and executed the compiled SQL. The dbt CLI data tests passed separately on DuckDB.
+
+## Run against a connected Snowflake sandbox
 
 1. Use a dedicated sandbox database/schema and a role allowed to read and write in that schema. dbt seeds load two generated tables, and dbt materializes the account mart in the target schema.
 2. Use an external `profiles.yml` directory. The [example profile](../dbt/snowflake.profiles.example.yml) shows browser SSO for accounts configured for it. For a different supported authentication method, configure the `agreement_activation` profile with a `snowflake` target using dbt's connection instructions. [Snowflake adapter setup](https://docs.getdbt.com/docs/local/connect-data-platform/snowflake-setup)
@@ -27,4 +31,4 @@ The mart compiled offline with the Snowflake adapter. No Snowflake account was a
 python -m lab.dbt_parity --target snowflake --profiles-dir /path/to/private-profile-directory
 ```
 
-Keep generated seeds and authentication settings outside version control. The comparison prints only aggregate verification results. A passing local run verifies the dbt implementation against DuckDB. A successful run with the Snowflake target establishes cross-engine parity.
+Keep generated seeds and authentication settings outside version control. The comparison prints only aggregate verification results. The Snowflake command repeats the warehouse comparison through the dbt CLI when a supported connection is available.
