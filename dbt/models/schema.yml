@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: assignments
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: events
+    columns:
+      - name: event_id
+        data_tests: [not_null]
+
+models:
+  - name: account_mart
+    description: One row per mature randomized synthetic workspace, with assignment-based outcome windows.
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+      - name: arm
+        data_tests: [not_null]
+      - name: stratum
+        data_tests: [not_null]

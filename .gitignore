@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .local/
 .DS_Store
+.env
+*.duckdb
+/dbt/seeds/*.csv
+/dbt/target/
+/dbt/logs/

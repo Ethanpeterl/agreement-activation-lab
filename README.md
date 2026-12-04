@@ -40,6 +40,8 @@ Open [the local decision console](http://127.0.0.1:8051/). Compare the four arms
 
 ## Architecture and artifacts
 
+The [dbt and Snowflake extension](docs/Warehouse-Parity.md) reproduces the published experiment on 64,000 synthetic account rows using dbt's local DuckDB adapter. It includes a Snowflake profile example and the same exact comparison for a connected sandbox. Native Snowflake execution is pending.
+
 - [Architecture diagram](docs/Architecture.md), [study protocol and limitations](docs/Methods.md), [data dictionary](docs/Data-Dictionary.md)
 - [Decision memo](docs/Decision-Memo.md), [generated statistical results](demo/results.json), [account-level SQL](sql/account_mart.sql)
 - [Validation tests](tests/test_analysis.py), [reproduction workflow](.github/workflows/validate.yml), [MIT license](LICENSE)

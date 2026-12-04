@@ -1,0 +1,29 @@
+name: agreement_activation
+version: '1.0.0'
+config-version: 2
+profile: agreement_activation
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  agreement_activation:
+    +materialized: table
+
+seeds:
+  agreement_activation:
+    +quote_columns: false
+    assignments:
+      +column_types:
+        account_id: varchar
+        stratum: varchar
+        arm: varchar
+        assigned_at: varchar
+    events:
+      +column_types:
+        event_id: varchar
+        account_id: varchar
+        kind: varchar
+        occurred_at: varchar
+        ingested_at: varchar

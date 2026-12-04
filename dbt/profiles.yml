@@ -1,0 +1,8 @@
+agreement_activation:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ACTIVATION_DBT_DATABASE', 'activation.duckdb') }}"
+      schema: main
+      threads: 2
